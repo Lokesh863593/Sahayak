@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #003fb1;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #dbe1ff;
+  --color-on-primary-container: #00174d;
+
+  --color-secondary: #006d30;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #c5ffca;
+  --color-on-secondary-container: #00210a;
+
+  --color-tertiary: #852b00;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #ffede7;
+  --color-on-tertiary-container: #380d00;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #410002;
+
+  --color-background: #faf8ff;
+  --color-on-background: #191b23;
+  --color-surface: #faf8ff;
+  --color-surface-dim: #d9d9e4;
+  --color-surface-bright: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f3fe;
+  --color-surface-container: #ededf8;
+  --color-surface-container-high: #e7e7f3;
+  --color-surface-container-highest: #e2e1ed;
+  --color-on-surface: #191b23;
+  --color-surface-variant: #dfe1f3;
+  --color-on-surface-variant: #434654;
+  --color-outline: #737686;
+  --color-outline-variant: #c3c5d7;
+  --color-inverse-surface: #2e3039;
+  --color-inverse-on-surface: #f0f0fb;
+  --color-inverse-primary: #b5c4ff;
+
+  --font-display: "Mulish", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", system-ui, sans-serif;
+  --font-sans: "Instrument Sans", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Accessibility modes controlled via root classes */
+html.a11y-large-text {
+  font-size: 118.75%;
+}
+
+html.a11y-high-contrast {
+  --color-surface: #ffffff;
+  --color-background: #ffffff;
+  --color-surface-container-low: #f4f6ff;
+  --color-surface-container: #eaeefc;
+  --color-outline-variant: #434654;
+  --color-on-surface-variant: #191b23;
+  --color-primary: #002b80;
+  --color-secondary: #005223;
+}
+
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Calm surface entrance & voice listening pulse */
+@keyframes sahayak-surface-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sahayak-voice-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes sahayak-wave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-surface-enter {
+  animation: sahayak-surface-enter 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-voice-ring {
+  animation: sahayak-voice-ring 1.6s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+.animate-wave-bar {
+  animation: sahayak-wave 0.9s ease-in-out infinite;
+}
